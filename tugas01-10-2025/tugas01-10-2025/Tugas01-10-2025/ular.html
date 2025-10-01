@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Game Snake Level</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0a0a0a, #1a1a2e, #16213e);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            animation: backgroundShift 10s ease-in-out infinite alternate;
+        }
+        .container {
+            width: 500px;
+            margin: 40px auto;
+            background: rgba(22, 33, 62, 0.8);
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+            padding: 28px;
+            text-align: center;
+            animation: fadeIn 1s ease-in, pulse 3s ease-in-out infinite;
+        }
+        h2 {
+            color: #00d4ff;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px #00d4ff;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        #ruang {
+            display: block;
+            margin: 0 auto 18px auto;
+            border: 3px solid #00d4ff;
+            background: #0a0a0a;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+            transition: box-shadow 0.3s;
+        }
+        #ruang:hover {
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.8);
+        }
+        .scoreboard {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+        .score, .topscore, .level {
+            color: #fff;
+            font-size: 1.1em;
+            background: #1a1a2e;
+            border-radius: 8px;
+            padding: 8px 20px;
+            letter-spacing: 1px;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+            transition: 0.3s;
+        }
+        .topscore { background: #00d4ff; color: #0a0a0a; }
+        .level { background: #0099cc; color: #fff; }
+
+        .score:hover, .topscore:hover, .level:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(0, 212, 255, 0.6); }
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #00d4ff; }
+            to { text-shadow: 0 0 20px #00d4ff, 0 0 30px #00d4ff; }
+        }
+
+        @keyframes backgroundShift {
+            0% { background: linear-gradient(135deg, #0a0a0a, #1a1a2e, #16213e); }
+            100% { background: linear-gradient(135deg, #16213e, #1a1a2e, #0a0a0a); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🐍 Game Snake - Level Up</h2>
+        <canvas id="ruang" width="400" height="400"></canvas>
+        <div class="scoreboard">
+            <div class="score" id="score">Nilai: 0</div>
+            <div class="topscore" id="topscore">Top Score: 0</div>
+            <div class="level" id="level">Level: 1</div>
+        </div>
+    </div>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            var ruang = $("#ruang")[0];
+            var ctx = ruang.getContext("2d");
+            var lebar = $("#ruang").width();
+            var tinggi = $("#ruang").height();
+
+            var cw = 20;
+            var tekan;
+            var makanan;
+            var nilai;
+            var array_ular;
+            var game_loop;
+            var topscore = 0;
+            var level = 1;
+            var speed = 90;
+
+            function init() {
+                tekan = "right";
+                create_snake();
+                create_makanan();
+                nilai = 0;
+                level = 1;
+                speed = 90;
+                $("#score").text("Nilai: " + nilai);
+                $("#level").text("Level: " + level);
+                if (typeof game_loop != "undefined") clearInterval(game_loop);
+                game_loop = setInterval(paint, speed);
+            }
+
+            init();
+
+            function create_snake() {
+                var length = 5;
+                array_ular = [];
+                for (var i = length - 1; i >= 0; i--) {
+                    array_ular.push({ x: i, y: 0 });
+                }
+            }
+
+            function create_makanan() {
+                makanan = {
+                    x: Math.floor(Math.random() * (lebar / cw)),
+                    y: Math.floor(Math.random() * (tinggi / cw))
+                };
+            }
+
+            function paint() {
+                ctx.fillStyle = "#121826";
+                ctx.fillRect(0, 0, lebar, tinggi);
+
+                var nx = array_ular[0].x;
+                var ny = array_ular[0].y;
+                if (tekan == "right") nx++;
+                else if (tekan == "left") nx--;
+                else if (tekan == "up") ny--;
+                else if (tekan == "down") ny++;
+
+                if (
+                    nx == -1 ||
+                    nx == lebar / cw ||
+                    ny == -1 ||
+                    ny == tinggi / cw ||
+                    cek_tabrakan(nx, ny, array_ular)
+                ) {
+                    if (nilai > topscore) {
+                        topscore = nilai;
+                        $("#topscore").text("Top Score: " + topscore);
+                    }
+                    init();
+                    return;
+                }
+
+                if (nx == makanan.x && ny == makanan.y) {
+                    var ekor = { x: nx, y: ny };
+                    nilai++;
+                    $("#score").text("Nilai: " + nilai);
+                    if (nilai > topscore) {
+                        topscore = nilai;
+                        $("#topscore").text("Top Score: " + topscore);
+                    }
+                    var newLevel = Math.floor(nilai / 5) + 1;
+                    if (newLevel > level) {
+                        level = newLevel;
+                        $("#level").text("Level: " + level);
+                        speed = Math.max(40, 90 - (level - 1) * 10);
+                        clearInterval(game_loop);
+                        game_loop = setInterval(paint, speed);
+                    }
+                    create_makanan();
+                } else {
+                    var ekor = array_ular.pop();
+                    ekor.x = nx;
+                    ekor.y = ny;
+                }
+
+                array_ular.unshift(ekor);
+
+                for (var i = 0; i < array_ular.length; i++) {
+                    var c = array_ular[i];
+
+                    var gradient = ctx.createLinearGradient(c.x * cw, c.y * cw, c.x * cw + cw, c.y * cw + cw);
+                    gradient.addColorStop(0, "#42a5f5");
+                    gradient.addColorStop(1, "#1e88e5");
+                    paint_cell(c.x, c.y, gradient, "#0d47a1");
+                }
+
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = "#ffeb3b";
+                paint_cell(makanan.x, makanan.y, "#fdd835", "#fbc02d");
+                ctx.shadowBlur = 0;
+            }
+
+            function paint_cell(x, y, fill, stroke) {
+                ctx.fillStyle = fill;
+                ctx.fillRect(x * cw, y * cw, cw, cw);
+                ctx.strokeStyle = stroke;
+                ctx.strokeRect(x * cw, y * cw, cw, cw);
+            }
+
+            function cek_tabrakan(x, y, array) {
+                for (var i = 0; i < array.length; i++) {
+                    if (array[i].x == x && array[i].y == y) return true;
+                }
+                return false;
+            }
+
+            $(document).keydown(function(e) {
+                var key = e.which;
+                if (key == "37" && tekan != "right") tekan = "left";
+                else if (key == "38" && tekan != "down") tekan = "up";
+                else if (key == "39" && tekan != "left") tekan = "right";
+                else if (key == "40" && tekan != "up") tekan = "down";
+            });
+        });
+    </script>
+</body>
+</html>

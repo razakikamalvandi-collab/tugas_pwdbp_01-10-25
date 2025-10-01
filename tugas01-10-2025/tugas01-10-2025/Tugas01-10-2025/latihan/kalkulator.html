@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalkulator Sederhana</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0a0a0a, #1a1a2e, #16213e);
+      color: #fff;
+      text-align: center;
+      margin-top: 50px;
+      min-height: 100vh;
+      animation: backgroundShift 10s ease-in-out infinite alternate;
+    }
+
+    h2 {
+      color: #00d4ff;
+      text-shadow: 0 0 10px #00d4ff;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    #layar {
+      width: 220px;
+      height: 40px;
+      font-size: 20px;
+      text-align: right;
+      margin-bottom: 10px;
+      border: 1px solid #00d4ff;
+      border-radius: 5px;
+      background: #1a1a2e;
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    #layar:focus {
+      outline: none;
+      box-shadow: 0 0 10px #00d4ff;
+      background: #16213e;
+    }
+
+    .tombol {
+      width: 50px;
+      height: 40px;
+      font-size: 18px;
+      margin: 3px;
+      background: linear-gradient(45deg, #00d4ff, #0099cc);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+    }
+
+    .tombol:hover {
+      background: linear-gradient(45deg, #0099cc, #00d4ff);
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #00d4ff; }
+      to { text-shadow: 0 0 20px #00d4ff, 0 0 30px #00d4ff; }
+    }
+
+    @keyframes backgroundShift {
+      0% { background: linear-gradient(135deg, #0a0a0a, #1a1a2e, #16213e); }
+      100% { background: linear-gradient(135deg, #16213e, #1a1a2e, #0a0a0a); }
+    }
+  </style>
+</head>
+<body>
+  <h2>Kalkulator</h2>
+  <input type="text" id="layar" disabled><br>
+
+  <button class="tombol" onclick="hapus()">C</button>
+  <button class="tombol" onclick="undo()">⌫</button>
+  <button class="tombol" onclick="tekan('/')">/</button>
+  <button class="tombol" onclick="tekan('*')">*</button><br>
+
+  <button class="tombol" onclick="tekan('7')">7</button>
+  <button class="tombol" onclick="tekan('8')">8</button>
+  <button class="tombol" onclick="tekan('9')">9</button>
+  <button class="tombol" onclick="tekan('-')">-</button><br>
+
+  <button class="tombol" onclick="tekan('4')">4</button>
+  <button class="tombol" onclick="tekan('5')">5</button>
+  <button class="tombol" onclick="tekan('6')">6</button>
+  <button class="tombol" onclick="tekan('+')">+</button><br>
+
+  <button class="tombol" onclick="tekan('1')">1</button>
+  <button class="tombol" onclick="tekan('2')">2</button>
+  <button class="tombol" onclick="tekan('3')">3</button>
+  <button class="tombol" onclick="hitung()">=</button><br>
+
+  <button class="tombol" onclick="tekan('0')">0</button>
+  <button class="tombol" onclick="tekan('.')">.</button>
+  
+  <script>
+    let layar = document.getElementById("layar");
+
+    function tekan(val) {
+      layar.value += val;
+    }
+
+    function hapus() {
+      layar.value = "";
+    }
+
+    function undo() {
+      layar.value = layar.value.slice(0, -1);
+    }
+
+    function hitung() {
+      try {
+        layar.value = eval(layar.value);
+      } catch {
+        layar.value = "Error";
+      }
+    }
+  </script>
+</body>
+</html>

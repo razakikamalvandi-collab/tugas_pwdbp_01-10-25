@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Canvas XI PPLG 1</title>
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #0a0a0a, #1a1a2e, #16213e);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            animation: backgroundShift 10s ease-in-out infinite alternate;
+        }
+        canvas {
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.5);
+            background: #0a0a0a;
+            border: 2px solid #00d4ff;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 8px 25px rgba(0, 212, 255, 0.3); }
+            50% { box-shadow: 0 8px 35px rgba(0, 212, 255, 0.8); }
+        }
+
+        @keyframes backgroundShift {
+            0% { background: linear-gradient(135deg, #0a0a0a, #1a1a2e, #16213e); }
+            100% { background: linear-gradient(135deg, #16213e, #1a1a2e, #0a0a0a); }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="myCanvas" width="720" height="400"></canvas>
+
+    <script>
+        const canvas = document.getElementById("myCanvas");
+        const ctx = canvas.getContext("2d");
+
+        let grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+        grad.addColorStop(0, "#1e3c72");
+        grad.addColorStop(1, "#2a5298");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.font = "28px Segoe UI";
+        ctx.fillStyle = "#eaf6ff";
+        ctx.shadowColor = "rgba(0,0,0,0.6)";
+        ctx.shadowBlur = 6;
+        ctx.fillText("Terima kasih sudah berkunjung ke:", 50, 80);
+
+        let gradText = ctx.createLinearGradient(0, 0, canvas.width, 0);
+        gradText.addColorStop(0, "#00c6ff");
+        gradText.addColorStop(1, "#0072ff");
+
+        ctx.font = "bold 70px Arial";
+        ctx.fillStyle = gradText;
+        ctx.shadowColor = "rgba(0,0,0,0.7)";
+        ctx.shadowBlur = 10;
+        ctx.fillText("XI PPLG 1", 50, 180);
+
+        ctx.font = "bold 60px Segoe UI";
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "#ffffff";
+        ctx.strokeText("Happy", 50, 270);
+        ctx.fillStyle = "#ffde59";
+        ctx.fillText("Happy", 50, 270);
+
+        function drawStars() {
+            ctx.save();
+            for (let i = 0; i < 50; i++) {
+                let x = Math.random() * canvas.width;
+                let y = Math.random() * canvas.height;
+                let r = Math.random() * 2;
+                ctx.beginPath();
+                ctx.arc(x, y, r, 0, Math.PI * 2);
+                ctx.fillStyle = "rgba(255,255,255,0.8)";
+                ctx.fill();
+            }
+            ctx.restore();
+        }
+        drawStars();
+    </script>
+</body>
+</html>

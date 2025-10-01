@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Menggambar Persegi Panjang</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0a0a0a, #1a1a2e, #16213e);
+      color: #fff;
+      text-align: center;
+      padding: 40px;
+      min-height: 100vh;
+      animation: backgroundShift 10s ease-in-out infinite alternate;
+    }
+
+    h2 {
+      color: #00d4ff;
+      text-shadow: 0 0 10px #00d4ff;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    .container {
+      position: relative;
+      display: inline-block;
+      margin: 20px auto;
+      background: rgba(22, 33, 62, 0.8);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+      animation: fadeIn 1s ease-in, pulse 3s ease-in-out infinite;
+    }
+
+    canvas {
+      border: 2px solid #00d4ff;
+      background: #0a0a0a;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+      transition: box-shadow 0.3s;
+    }
+
+    canvas:hover {
+      box-shadow: 0 0 25px rgba(0, 212, 255, 0.8);
+    }
+
+    .input-panjang {
+      position: absolute;
+      bottom: -35px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .input-lebar {
+      position: absolute;
+      top: 50%;
+      left: -120px;
+      transform: translateY(-50%);
+    }
+
+    input[type="text"] {
+      padding: 5px;
+      width: 100px;
+      text-align: center;
+      border: 1px solid #00d4ff;
+      border-radius: 5px;
+      background: #1a1a2e;
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      box-shadow: 0 0 10px #00d4ff;
+      background: #16213e;
+    }
+
+    .btn-group {
+      margin-top: 20px;
+    }
+
+    input[type="button"] {
+      margin: 5px;
+      padding: 7px 15px;
+      background: linear-gradient(45deg, #00d4ff, #0099cc);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+    }
+
+    input[type="button"]:hover {
+      background: linear-gradient(45deg, #0099cc, #00d4ff);
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+    }
+
+    .hasil {
+      margin-top: 20px;
+    }
+
+    .hasil input {
+      margin: 5px;
+      border: none;
+      background: #1a1a2e;
+      color: #fff;
+      border-radius: 4px;
+      padding: 5px;
+      width: 120px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); }
+      50% { box-shadow: 0 0 30px rgba(0, 212, 255, 0.6); }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #00d4ff; }
+      to { text-shadow: 0 0 20px #00d4ff, 0 0 30px #00d4ff; }
+    }
+
+    @keyframes backgroundShift {
+      0% { background: linear-gradient(135deg, #0a0a0a, #1a1a2e, #16213e); }
+      100% { background: linear-gradient(135deg, #16213e, #1a1a2e, #0a0a0a); }
+    }
+  </style>
+</head>
+<body>
+  <h2>Menghitung Luas & Keliling Persegi Panjang</h2>
+
+  <div class="container">
+    <canvas id="myCanvas" width="400" height="300"></canvas>
+
+    <input type="text" id="panjang" class="input-panjang" placeholder="Panjang">
+    <input type="text" id="lebar" class="input-lebar" placeholder="Lebar">
+  </div>
+
+  <div class="btn-group">
+    <input type="button" value="Hitung & Gambar" onclick="hitungDanGambar()">
+  </div>
+
+  <div class="hasil">
+    <p>
+      Luas: <input type="text" id="luas" disabled>
+      Keliling: <input type="text" id="keliling" disabled>
+    </p>
+  </div>
+
+  <script>
+    function hitungDanGambar() {
+      var panjang = parseFloat(document.getElementById("panjang").value);
+      var lebar = parseFloat(document.getElementById("lebar").value);
+
+      if (isNaN(panjang) || isNaN(lebar)) {
+        alert("Isi panjang dan lebar dengan angka!");
+        return;
+      }
+
+      var luas = panjang * lebar;
+      var keliling = 2 * (panjang + lebar);
+
+      document.getElementById("luas").value = luas;
+      document.getElementById("keliling").value = keliling;
+
+      var canvas = document.getElementById("myCanvas");
+      var ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      var scale = Math.min((canvas.width - 40) / panjang, (canvas.height - 40) / lebar);
+
+      var kotakWidth = panjang * scale;
+      var kotakHeight = lebar * scale;
+
+      var startX = (canvas.width - kotakWidth) / 2;
+      var startY = (canvas.height - kotakHeight) / 2;
+
+      ctx.fillStyle = "#007BFF";
+      ctx.fillRect(startX, startY, kotakWidth, kotakHeight);
+
+      ctx.strokeStyle = "#000";
+      ctx.strokeRect(startX, startY, kotakWidth, kotakHeight);
+
+      ctx.fillStyle = "#fff";
+      ctx.font = "16px Arial";
+      ctx.textAlign = "center";
+      ctx.fillText("Luas: " + luas, startX + kotakWidth / 2, startY + kotakHeight / 2 - 10);
+      ctx.fillText("Keliling: " + keliling, startX + kotakWidth / 2, startY + kotakHeight / 2 + 20);
+    }
+  </script>
+</body>
+</html>

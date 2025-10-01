@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Menggambar Lingkaran</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0a0a0a, #1a1a2e, #16213e);
+      color: #fff;
+      text-align: center;
+      padding: 40px;
+      min-height: 100vh;
+      animation: backgroundShift 10s ease-in-out infinite alternate;
+    }
+
+    h2 {
+      color: #00d4ff;
+      text-shadow: 0 0 10px #00d4ff;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    .container {
+      display: inline-block;
+      margin: 20px auto;
+      background: rgba(22, 33, 62, 0.8);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+      animation: fadeIn 1s ease-in, pulse 3s ease-in-out infinite;
+    }
+
+    canvas {
+      border: 2px solid #00d4ff;
+      background: #0a0a0a;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+      transition: box-shadow 0.3s;
+    }
+
+    canvas:hover {
+      box-shadow: 0 0 25px rgba(0, 212, 255, 0.8);
+    }
+
+    .input-jari {
+      margin-top: 15px;
+    }
+
+    input[type="text"] {
+      padding: 6px;
+      width: 120px;
+      text-align: center;
+      border: 1px solid #00d4ff;
+      border-radius: 5px;
+      background: #1a1a2e;
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      box-shadow: 0 0 10px #00d4ff;
+      background: #16213e;
+    }
+
+    .btn-group {
+      margin-top: 20px;
+    }
+
+    input[type="button"] {
+      padding: 8px 16px;
+      background: linear-gradient(45deg, #00d4ff, #0099cc);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+    }
+
+    input[type="button"]:hover {
+      background: linear-gradient(45deg, #0099cc, #00d4ff);
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); }
+      50% { box-shadow: 0 0 30px rgba(0, 212, 255, 0.6); }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #00d4ff; }
+      to { text-shadow: 0 0 20px #00d4ff, 0 0 30px #00d4ff; }
+    }
+
+    @keyframes backgroundShift {
+      0% { background: linear-gradient(135deg, #0a0a0a, #1a1a2e, #16213e); }
+      100% { background: linear-gradient(135deg, #16213e, #1a1a2e, #0a0a0a); }
+    }
+  </style>
+</head>
+<body>
+  <h2>Menghitung Luas & Keliling Lingkaran</h2>
+
+  <div class="container">
+    <canvas id="myCanvas" width="400" height="300"></canvas>
+    <div class="input-jari">
+      <input type="text" id="jari" placeholder="Jari-jari">
+    </div>
+  </div>
+
+  <div class="btn-group">
+    <input type="button" value="Hitung & Gambar" onclick="hitungDanGambar()">
+  </div>
+
+  <script>
+    function hitungDanGambar() {
+      var r = parseFloat(document.getElementById("jari").value);
+
+      if (isNaN(r)) {
+        alert("Isi jari-jari dengan angka!");
+        return;
+      }
+
+      var luas = Math.PI * r * r;
+      var keliling = 2 * Math.PI * r;
+
+      var canvas = document.getElementById("myCanvas");
+      var ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      var radius = Math.min((canvas.width - 40), (canvas.height - 40)) / 2;
+      var scale = radius / r;
+
+      var x = canvas.width / 2;
+      var y = canvas.height / 2;
+      var rScaled = r * scale;
+
+      ctx.beginPath();
+      ctx.arc(x, y, rScaled, 0, 2 * Math.PI);
+      ctx.fillStyle = "#007BFF";
+      ctx.fill();
+      ctx.strokeStyle = "#000";
+      ctx.stroke();
+
+      ctx.fillStyle = "#fff";
+      ctx.font = "16px Arial";
+      ctx.textAlign = "center";
+      ctx.fillText("Luas: " + luas.toFixed(2), x, y - 10);
+      ctx.fillText("Keliling: " + keliling.toFixed(2), x, y + 15);
+    }
+  </script>
+</body>
+</html>
